@@ -1,13 +1,16 @@
 [project]
 name = "web-info-extractor"
 version = "0.1.0"
-description = "Add your description here"
+description = "Extract a web page title and deduplicated absolute links"
 readme = "README.md"
 authors = [
     { name = "uster01", email = "226204135+uster01@users.noreply.github.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "requests>=2.32",
+]
 
 [project.scripts]
 web-info-extractor = "web_info_extractor:main"
