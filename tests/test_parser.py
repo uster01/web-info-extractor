@@ -18,7 +18,9 @@ def test_parse_html_title_and_deduplicated_links():
 
 
 def test_parse_html_without_title_or_links():
-    title, links = parse_html("<html><body><p>Plain text</p></body></html>", "https://example.com/")
+    title, links = parse_html(
+        "<html><body><p>Plain text</p></body></html>", "https://example.com/"
+    )
     assert title == ""
     assert links == []
 

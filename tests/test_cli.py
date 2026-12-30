@@ -22,7 +22,9 @@ class FailingExtractor:
         raise ExtractionError(f"failed to fetch {url}: 503")
 
 
-def test_cli_prints_result(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
+def test_cli_prints_result(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
     monkeypatch.setattr(cli, "WebInfoExtractor", FakeExtractor)
     code = cli.main(["https://example.com/", "--timeout", "2.0"])
     assert code == 0
@@ -31,7 +33,9 @@ def test_cli_prints_result(monkeypatch: pytest.MonkeyPatch, capsys: pytest.Captu
     )
 
 
-def test_cli_reports_error(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]):
+def test_cli_reports_error(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
     monkeypatch.setattr(cli, "WebInfoExtractor", FailingExtractor)
     code = cli.main(["https://example.com/down"])
     assert code == 1

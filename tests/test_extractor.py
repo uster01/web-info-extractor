@@ -16,7 +16,9 @@ class FakeResponse:
 
 
 class FakeSession:
-    def __init__(self, response: FakeResponse | None = None, error: Exception | None = None):
+    def __init__(
+        self, response: FakeResponse | None = None, error: Exception | None = None
+    ):
         self.response = response or FakeResponse()
         self.error = error
         self.calls: list[tuple[str, float]] = []
