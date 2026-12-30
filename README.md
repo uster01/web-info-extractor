@@ -8,7 +8,7 @@
 - 使用 `beautifulsoup4` 提取 `<title>` 文本，缺失时返回空字符串。
 - 将相对链接按页面 URL 转换为绝对 URL，仅保留 HTTP/HTTPS 链接。
 - 按首次出现顺序对链接去重，并输出去重后的数量。
-- 提供命令行入口 `web-info-extractor` 与可复用的 Python API。
+- 提供命令行入口 `web-info-extractor`、`python -m web_info_extractor` 与可复用的 Python API。
 
 ## 安装
 
@@ -22,6 +22,8 @@ uv sync --all-groups
 
 ```bash
 uv run web-info-extractor https://example.com/ --timeout 10
+# 或等价的模块入口
+uv run python -m web_info_extractor https://example.com/ --timeout 10
 ```
 
 若 `https://example.com/` 的 HTML 为：
@@ -79,6 +81,7 @@ uv run pre-commit run --all-files
 ```text
 src/web_info_extractor/
 ├── __init__.py     # 公开接口
+├── __main__.py     # python -m 模块入口
 ├── parser.py       # HTML 解析函数 parse_html
 ├── extractor.py    # 获取与提取类 WebInfoExtractor、结果格式化
 └── cli.py          # 命令行入口

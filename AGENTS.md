@@ -20,6 +20,7 @@
 ```text
 src/web_info_extractor/
 ├── __init__.py     # 包入口与公开接口
+├── __main__.py     # python -m web_info_extractor 模块入口
 ├── parser.py       # parse_html：HTML 标题与绝对链接解析
 ├── extractor.py    # WebInfoExtractor、ExtractionError、format_result
 └── cli.py          # main：命令行参数、输出与错误退出码
@@ -29,7 +30,7 @@ tests/
 └── test_cli.py
 ```
 
-核心业务代码 102 行（含文档字符串与空行），不超过 150 行；依赖 `requests`、`beautifulsoup4`。
+核心业务代码 109 行（含文档字符串与空行），不超过 150 行；依赖 `requests`、`beautifulsoup4`。
 
 ## 编码规范
 
@@ -42,7 +43,7 @@ tests/
 - 所有测试使用 Fake 会话/响应，不得依赖真实网站的可访问性。
 - 必须覆盖正常页面、缺少标题、无有效链接、相对与重复链接、HTTP 请求失败等场景。
 - 业务代码语句覆盖率 **100%**，分支覆盖率 **至少 50%**，且包含有意义的条件分支。
-- 当前实测：8 个测试通过；语句覆盖率 100%（58/58），分支覆盖率 100%（8/8），无未覆盖分支。
+- 当前实测：9 个测试通过；语句覆盖率 100%（61/61），分支覆盖率 100%（8/8），无未覆盖分支。
 
 运行命令：
 
